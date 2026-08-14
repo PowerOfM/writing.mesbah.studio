@@ -11,7 +11,13 @@ const posts = defineCollection({
       title: z.string(),
       // Transform string to Date object
       pubDate: z.coerce.date(),
-      image: z.string().optional()
+      image: z.string().optional(),
+      // Alt text for the `image` field
+      imageAlt: z.string().optional(),
+      // How the showcase image should fill the screen when `layout` is 'image'
+      imageFit: z.enum(['width', 'height']).optional(),
+      // Which template to render this post with
+      layout: z.enum(['default', 'image']).optional()
     })
 })
 

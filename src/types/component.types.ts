@@ -10,8 +10,19 @@ export interface PostLayoutProps {
   title: string
   pubDate: Date
   image?: string
+  imageAlt?: string
   readingTime?: ReadingTime
   toc?: TOCItem[]
+  contentFeatures?: ContentFeatures
+}
+
+// Image showcase layout props interface (generic, not tied to specific data source)
+export interface ImageLayoutProps {
+  title: string
+  pubDate: Date
+  image?: string
+  imageAlt?: string
+  imageFit?: 'width' | 'height'
   contentFeatures?: ContentFeatures
 }
 

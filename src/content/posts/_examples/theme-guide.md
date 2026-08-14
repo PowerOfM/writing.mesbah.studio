@@ -73,6 +73,25 @@ pubDate: '2025-07-10'
 ---
 ```
 
+### Image Showcase Template
+
+Set `layout: image` to render a post with the full-bleed image showcase template instead of the default article layout. It displays a single image (full screen width, or full screen height) with a short blurb underneath — the post body becomes that blurb, so keep it brief.
+
+```ts
+---
+title: 'Post Title'
+pubDate: '2025-07-10'
+layout: image
+image: '/examples/hikari.webp' // path under `public/`, or a full URL
+imageAlt: 'Alt text for the image'
+imageFit: width // 'width' (default, fills screen width) or 'height' (fills screen height)
+---
+
+A short blurb underneath the image.
+```
+
+See `_examples/image-showcase-example.md` for a working example.
+
 ## Syntax Highlighting
 
 You can configure the theme via `shikiConfig` in `astro.config.ts`.
