@@ -1,0 +1,186 @@
+---
+import '@/styles/global.css'
+import type { ImageLayoutProps } from '@/types'
+import FormattedDate from '@/components/widgets/FormattedDate.astro'
+import FootnoteScroll from '@/components/widgets/FootnoteScroll.astro'
+import BaseHead from '@/components/layout/BaseHead.astro'
+import Footer from '@/components/layout/Footer.astro'
+import BackButton from '@/components/ui/BackButton.astro'
+import GradientMask from '@/components/ui/GradientMask.astro'
+import ImageOptimizer from '@/components/ui/ImageOptimizer.astro'
+import ImageViewer from '@/components/ui/ImageViewer.astro'
+import GitHubCard from '@/components/ui/GitHubCard.astro'
+import LinkCard from '@/components/ui/LinkCard.astro'
+import NeoDBCard from '@/components/ui/NeoDBCard.astro'
+import XPOST from '@/components/ui/XPOST.astro'
+import CopyCode from '@/components/ui/CopyCode.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+
+import { themeConfig } from '@/config'
+
+const {
+  title,
+  pubDate,
+  image,
+  imageAlt,
+  imageFit = 'width',
+  contentFeatures = {}
+} = Astro.props as ImageLayoutProps
+
+const postSlug = Astro.url.pathname.split('/').filter(Boolean).pop() || ''
+const ogImage = `/open-graph/${postSlug}.png`
+const shouldRenderCopyCode = themeConfig.post.copyCode && contentFeatures.hasCodeBlock
+const shouldRenderImageOptimizer = contentFeatures.hasContentImage
+const shouldRenderImageViewer = themeConfig.post.imageViewer && (!!image || contentFeatures.hasContentImage)
+const shouldRenderLinkCard = themeConfig.post.linkCard && contentFeatures.hasLinkCard
+---
+
+<BaseLayout title={`${title} · ${themeConfig.site.title}`} description={themeConfig.site.description} type="post">
+  <BaseHead
+    title={`${title} · ${themeConfig.site.title}`}
+    description={themeConfig.site.description}
+    ogImage={ogImage}
+    slot="head"
+  />
+  <div class="showcase-container">
+    <main>
+      <GradientMask />
+      <BackButton />
+      <div class="content">
+        {
+          image && (
+            <div class="showcase-image" data-fit={imageFit}>
+              <img src={image} alt={imageAlt || title} loading="eager" decoding="async" fetchpriority="high" data-preview="true" />
+            </div>
+          )
+        }
+        <div class="showcase-text">
+          <h1>{title}</h1>
+          <div class="date">
+            <FormattedDate date={pubDate} context="post" />
+          </div>
+          <div class="blurb">
+            <slot />
+          </div>
+        </div>
+      </div>
+    </main>
+    {shouldRenderImageOptimizer && <ImageOptimizer />}
+    {contentFeatures.hasFootnotes && <FootnoteScroll />}
+    {shouldRenderCopyCode && <CopyCode />}
+    {contentFeatures.hasGithubCard && <GitHubCard />}
+    {contentFeatures.hasXPost && <XPOST />}
+    {contentFeatures.hasNeoDBCard && <NeoDBCard />}
+    {shouldRenderImageViewer && <ImageViewer />}
+    {shouldRenderLinkCard && <LinkCard />}
+    {themeConfig.general.footer && <Footer />}
+  </div>
+</BaseLayout>
+
+<script>
+  // Break the showcase image out of the site's constrained text column so it
+  // can span the full viewport width, regardless of the configured layout
+  // (centered or left-aligned) or content width.
+  function adjustFullBleed() {
+    const el = document.querySelector<HTMLElement>('.showcase-image')
+    if (!el) return
+
+    el.style.width = ''
+    el.style.marginLeft = ''
+    el.style.marginRight = ''
+
+    const rect = el.getBoundingClientRect()
+    const viewportWidth = document.documentElement.clientWidth
+
+    el.style.width = `${viewportWidth}px`
+    el.style.marginLeft = `${-rect.left}px`
+    el.style.marginRight = `${-(viewportWidth - rect.right)}px`
+  }
+
+  // Use only astro:page-load as it fires on initial load and navigation
+  document.addEventListener('astro:page-load', adjustFullBleed)
+  window.addEventListener('resize', adjustFullBleed)
+</script>
+
+<style>
+  .showcase-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .showcase-container main {
+    flex: 1;
+  }
+
+  .showcase-image {
+    position: relative;
+    line-height: 0;
+    margin-bottom: 2.75rem;
+  }
+
+  .showcase-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .showcase-image[data-fit='height'] {
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .showcase-image[data-fit='height'] img {
+    width: auto;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+  }
+
+  :global(.showcase-image img[data-preview='true']) {
+    cursor: pointer;
+  }
+
+  .showcase-text h1 {
+    margin: 0 0 0.375rem 0;
+    font-size: var(--font-size-l);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.75;
+  }
+
+  .showcase-text .date {
+    margin-bottom: 1.75em;
+  }
+
+  .blurb {
+    font-family: var(--serif);
+    font-style: italic;
+    letter-spacing: 0;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    font-size: var(--font-size-m);
+  }
+
+  .blurb :global(p) {
+    margin: 0 0 1em 0;
+  }
+
+  .blurb :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .blurb :global(a) {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-decoration-color: var(--text-tertiary);
+    transition: text-decoration-color 0.2s ease-out;
+  }
+
+  .blurb :global(a:hover) {
+    color: var(--text-primary);
+    text-decoration-color: var(--text-primary);
+  }
+</style>
