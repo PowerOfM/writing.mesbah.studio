@@ -1,5 +1,5 @@
 {
-  "defaultTemplate": "---\ntitle: \"{{title}}\"\npubDate: {{date}}\n---\n",
+  "defaultTemplate": "---\ntitle: \"{{title}}\"\npubDate: {{date}}\ntemplate: \"\"\n---\n",
   "autoInsertProperties": true,
   "dateFormat": "YYYY-MM-DD",
   "enableCopyHeadingLink": true,
@@ -19,9 +19,9 @@
       "name": "Posts",
       "folder": "posts",
       "linkBasePath": "/posts/",
-      "template": "---\ntitle: \"{{title}}\"\npubDate: {{date}}\n---\n",
+      "template": "---\ntitle: \"{{title}}\"\npubDate: {{date}}\ntemplate: \"\"\n---\n",
       "enabled": true,
-      "creationMode": "file",
+      "creationMode": "folder",
       "indexFileName": "index",
       "ignoreSubfolders": false,
       "enableUnderscorePrefix": true

@@ -11,10 +11,18 @@
       "indexFileName": "index"
     },
     {
+      "id": "content-type-1796495297543-8j0hwq77x",
+      "name": "Examples",
+      "folder": "examples",
+      "fileOrganization": "file",
+      "enabled": false,
+      "indexFileName": "index"
+    },
+    {
       "id": "content-type-1773431208519-4qz4popde",
       "name": "Posts",
       "folder": "posts",
-      "fileOrganization": "file",
+      "fileOrganization": "folder",
       "enabled": true,
       "indexFileName": "index"
     }
@@ -29,13 +37,12 @@
       "titleProperty": "title",
       "dateProperty": "pubDate",
       "hasDraftStatus": true,
-      "template": "---\ntitle: \"{{title}}\"\npubDate: {{date}}\n---\n",
+      "template": "---\ntitle: \"{{title}}\"\npubDate: {{date}}\ntemplate: \"\"\n---\n",
       "descriptionProperty": "summary",
       "tagsProperty": "tags"
     }
   },
-  "attachmentHandlingMode": "specified-folder",
-  "attachmentFolderName": "posts/_assets",
+  "attachmentHandlingMode": "same-folder",
   "preset": "vanilla",
   "presetName": "",
   "presetsRepo": "davidvkimball/vaultcms-presets",
@@ -70,10 +77,10 @@
         "id": "content-type-1773431208519-4qz4popde",
         "name": "Posts",
         "folder": "posts",
-        "template": "---\ntitle: \"{{title}}\"\npubDate: {{date}}\n---\n",
+        "template": "---\ntitle: \"{{title}}\"\npubDate: {{date}}\ntemplate: \"\"\n---\n",
         "enabled": true,
         "linkBasePath": "/posts/",
-        "creationMode": "file",
+        "creationMode": "folder",
         "indexFileName": "index"
       },
       {
@@ -87,12 +94,12 @@
         "indexFileName": "index"
       }
     ],
-    "defaultTemplate": "---\ntitle: \"{{title}}\"\npubDate: {{date}}\n---\n",
+    "defaultTemplate": "---\ntitle: \"{{title}}\"\npubDate: {{date}}\ntemplate: \"\"\n---\n",
     "configFilePath": "../../astro.config.ts",
     "terminalProjectRootPath": "../..",
     "showMdxFilesInExplorer": true,
     "postsFolder": "posts",
-    "postsCreationMode": "file",
+    "postsCreationMode": "folder",
     "postsIndexFileName": "index",
     "syncDraftDate": true,
     "draftDetectionMode": "underscore-prefix",

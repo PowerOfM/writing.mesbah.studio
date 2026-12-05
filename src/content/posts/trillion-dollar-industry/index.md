@@ -3,7 +3,7 @@ title: The Face of a Trillion Dollar Industry
 pubDate: 2026-08-13
 template: artwork
 ---
-![The Face of a Trillion Dollar Industry](posts/_assets/trillion-dollar-industry.med.jpg)
+![The Face of a Trillion Dollar Industry](trillion-dollar-industry.med.jpg)
 - Title: **Face of a Trillion Dollar Industry**
 - Medium: **Digital**
 - Method: **Screenshot Layering**

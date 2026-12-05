@@ -23,18 +23,18 @@
             }
           },
           {
-            "id": "b8562744fae1a340",
+            "id": "0fc9504953aadf01",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "posts/is-ai-as-bad-as-crypto.md",
+                "file": "posts/is-ai-as-bad-as-crypto/index.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "is-ai-as-bad-as-crypto"
+              "title": "index"
             }
           }
         ],
@@ -161,11 +161,14 @@
       "omnisearch:Omnisearch": false
     }
   },
-  "active": "b8562744fae1a340",
+  "active": "30f18d2f94fd181e",
   "lastOpenFiles": [
-    "posts/trillion-dollar-industry.md",
-    "posts/is-ai-as-bad-as-crypto.md",
+    "posts/is-ai-as-bad-as-crypto",
+    "posts/trillion-dollar-industry/index.md",
+    "posts/trillion-dollar-industry/trillion-dollar-industry.med.jpg",
     "_bases/Home.base",
+    "posts/trillion-dollar-industry",
+    "posts/is-ai-as-bad-as-crypto/index.md",
     "examples/_GUIDE.md",
     "posts/_draft-example.md",
     "examples/_using-mdx.mdx",
@@ -173,7 +176,6 @@
     "about/about.md",
     "examples/_theme-guide.md",
     "_assets.md",
-    "posts/_assets/trillion-dollar-industry.med.jpg",
     "posts/_hello-world.md",
     "examples/_assets/tr-808.webp",
     "examples/_assets/toc.webp",
