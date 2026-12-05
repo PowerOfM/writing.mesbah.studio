@@ -2,8 +2,6 @@
 title: Is AI as Bad as Crypto?
 pubDate: 2026-08-05
 ---
-# Is AI as Bad as Crypto?
-
 I'll admit, it's a loaded question. But it is surprising how similar the two tech spheres are: both use GPUs and a massive amount of power, both have stories of insane investments and unimaginable riches, both are religiously championed by tech evangelists, and both promise a new way of doing things that solve all problems. 
 
 The hype around crypto has mostly died down, with alt coins plummeting, and fresh scams and hacks making headlines. While a few die-hards still stock the crypto ATMs, most have thinned out their virtual portfolios and moved on. In its hay-day (especially if you worked in tech), crypto was hard to ignore. The basics were easy enough to wrap your head around (a distributed ledger that proved who owned coins and you got coins for helping to sustain the ledgers), and the allure of a new world currency that worked everywhere and the opportunity to get in early was appealing. I wasn't immune (there's $100 in a cold wallet somewhere, now worth a whopping $200), but the whole concept felt a bit intangible. Is the biggest problem with traditional currency that it is in a bank? The excellent video essay [Line Goes Up](https://www.youtube.com/watch?v=YQ_xWvX1n9g) by Dan Olson captures a lot of what was promised by crypto-currencies (and their eventual downward spiral into NFTs). Unless you were trying to buy illegal goods, I never saw any real problem solved by bitcoin.
