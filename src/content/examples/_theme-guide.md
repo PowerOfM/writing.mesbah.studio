@@ -1,6 +1,8 @@
 ---
-title: 'Theme Guide'
-pubDate: '2025-07-10'
+title: Theme Guide
+pubDate: 2025-07-10
+tags:
+  - example
 ---
 
 Chiri is a minimal blog theme built with [Astro](https://astro.build), offering customization options while preserving its clean aesthetic.
@@ -97,14 +99,14 @@ export default defineConfig({
 
 ## Preview of Some Features
 
-![Theme Toggle](./_assets/theme-toggle.webp)
+![Theme Toggle](_assets/theme-toggle.webp)
 
-![Dotted Divider](./_assets/dotted-divider.webp)
+![Dotted Divider](_assets/dotted-divider.webp)
 
-![Date on Left Side](./_assets/date-on-left.webp)
+![Date on Left Side](_assets/date-on-left.webp)
 
-![Table of Contents](./_assets/toc.webp)
+![Table of Contents](_assets/toc.webp)
 
-![Reading Time](./_assets/reading-time.webp)
+![Reading Time](_assets/reading-time.webp)
 
-![Copy Code](./_assets/copy-code.webp)
+![Copy Code](_assets/copy-code.webp)

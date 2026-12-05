@@ -1,3 +1,7 @@
+---
+tags:
+  - example
+---
 # Welcome to Vault CMS
 
 ## Run the setup wizard

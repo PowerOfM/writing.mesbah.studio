@@ -1,6 +1,8 @@
 ---
-title: 'Markdown Style Guide'
-pubDate: '2025-06-28'
+title: Markdown Style Guide
+pubDate: 2025-06-28
+tags:
+  - example
 ---
 
 This theme does not define more levels of headlines. If needed, you can define them in `src/styles/post.css`.
@@ -42,7 +44,7 @@ You can use various formatting options like **bold**, _italic_, ~~strikethrough~
 
 To hide the caption, start it with an underscore `_` or leave the alt text empty.
 
-![HIKARI](./_assets/hikari.webp)
+![HIKARI](_assets/hikari.webp)
 
 ## Tables
 
